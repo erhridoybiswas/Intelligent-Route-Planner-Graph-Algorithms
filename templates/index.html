@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Route Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Intelligent Route Planner</h1>
+        <p>Find the shortest path between two locations using <strong>Dijkstra's Algorithm</strong>.</p>
+
+        <form method="POST" class="route-form">
+            <div class="form-group">
+                <label for="source">📍 Source Location</label>
+                <select name="source" id="source" required>
+                    <option value="">-- Select Source --</option>
+                    {% for node in nodes %}
+                        <option value="{{ node }}" {% if source == node %}selected{% endif %}>{{ node }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="destination">🏁 Destination Location</label>
+                <select name="destination" id="destination" required>
+                    <option value="">-- Select Destination --</option>
+                    {% for node in nodes %}
+                        <option value="{{ node }}" {% if dest == node %}selected{% endif %}>{{ node }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn">Find Optimal Route</button>
+        </form>
+
+        {% if error %}
+        <div class="error-message">
+            <strong>⚠️ Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        {% if route_info %}
+        <div class="result-card">
+            <h2>✅ Route Found</h2>
+            <div class="route-details">
+                <p><strong>Total Distance:</strong> {{ route_info.total_distance }} km</p>
+                <p><strong>Number of Steps:</strong> {{ route_info.steps }}</p>
+                <p><strong>Path:</strong></p>
+                <ol class="path-list">
+                    {% for stop in route_info.path %}
+                        <li>{{ stop }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+
+            {% if map_html %}
+            <div class="map-container">
+                <h3>🗺️ Interactive Route Map</h3>
+                <iframe src="{{ map_html }}" width="100%" height="500px" frameborder="0"></iframe>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
